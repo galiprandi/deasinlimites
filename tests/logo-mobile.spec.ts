@@ -14,7 +14,7 @@ test.describe('Logo en mobile', () => {
     console.log('Logo bounding box (mobile 375):', box);
 
     // Captura para inspeccion visual
-    await page.screenshot({ path: 'tests/logo-mobile-375.png', fullPage: false });
+    await page.screenshot({ path: 'test-results/logo-mobile-375.png', fullPage: false });
 
     // Validacion: el logo no deberia ocupar mas del 45% del ancho del viewport
     // ni mas de 180px de alto (un logo de 230px en un viewport de 375 es ~61% del ancho)

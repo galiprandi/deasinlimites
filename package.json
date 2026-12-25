@@ -6,8 +6,9 @@
     "dev": "open http://localhost:3000 && next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "test:e2e": "playwright test"
+    "lint": "eslint .",
+    "test:e2e": "playwright test",
+    "type-check": "next typegen && tsc --noEmit"
   },
   "dependencies": {
     "@vercel/analytics": "^1.5.0",
