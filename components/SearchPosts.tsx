@@ -11,7 +11,13 @@ function SearchInput() {
   const inputRef = useRef<HTMLInputElement>(null);
   const initialQuery = searchParams.get("q") || "";
   const [searchQuery, setSearchQuery] = useState(initialQuery);
+  const [lastInitialQuery, setLastInitialQuery] = useState(initialQuery);
   const [isPending, startTransition] = useTransition();
+
+  if (lastInitialQuery !== initialQuery) {
+    setLastInitialQuery(initialQuery);
+    setSearchQuery(initialQuery);
+  }
 
   // Keyboard shortcut (/) to focus search
   useEffect(() => {
@@ -30,11 +36,6 @@ function SearchInput() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
-
-  // Sincronizar el estado local con el parámetro de búsqueda de la URL
-  useEffect(() => {
-    setSearchQuery(initialQuery);
-  }, [initialQuery]);
 
   // Debounce para evitar muchas redirecciones mientras el usuario escribe
   useEffect(() => {
