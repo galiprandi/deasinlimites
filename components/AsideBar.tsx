@@ -31,7 +31,7 @@ const AsideBar = () => {
           <Image src={logo} alt="" width={200} height={200} priority />
         </Link>
       </header>
-      <nav className={styles.nav}>
+      <nav className={styles.nav} aria-label="Navegación principal">
         {navLinks.map((link) => {
           const isActive = link.exact
             ? pathname === link.href

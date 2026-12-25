@@ -1,6 +1,13 @@
 "use client";
 
-import { useState, useEffect, useRef, useTransition, Suspense } from "react";
+import {
+  useState,
+  useEffect,
+  useRef,
+  useTransition,
+  Suspense,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import styles from "./SearchPosts.module.css";
 
@@ -61,9 +68,8 @@ function SearchInput() {
     return () => clearTimeout(timer);
   }, [searchQuery, router, pathname, searchParams, initialQuery]);
 
-  const handleClear = () => {
+  const clearSearch = () => {
     setSearchQuery("");
-    inputRef.current?.focus();
     const params = new URLSearchParams(searchParams);
     params.delete("q");
     params.delete("page");
@@ -73,6 +79,19 @@ function SearchInput() {
         scroll: false,
       });
     });
+  };
+
+  const handleClear = () => {
+    clearSearch();
+    inputRef.current?.focus();
+  };
+
+  const handleKeyDown = (e: ReactKeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      clearSearch();
+      inputRef.current?.blur();
+    }
   };
 
   return (
@@ -99,6 +118,7 @@ function SearchInput() {
         placeholder="Buscar en el blog... (Presiona / para buscar)"
         value={searchQuery}
         onChange={(e) => setSearchQuery(e.target.value)}
+        onKeyDown={handleKeyDown}
         aria-label="Buscar en el blog"
       />
       <div className={styles.searchShortcut} aria-hidden="true">
