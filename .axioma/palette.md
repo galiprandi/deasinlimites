@@ -112,3 +112,7 @@
 ## 2026-06-21 - [Programmatic Brand Accents & Content Scannability]
 **Learning:** Centralizing visual patterns like title accents into reusable components (`TitleAccent`) eliminates logic duplication and prevents style drift. Furthermore, providing explicit content metrics like "estimated reading time" significantly reduces the user's uncertainty before engaging with long-form content, especially when paired with consistent iconography (`clock.svg`).
 **Action:** Centralized title highlighting via `TitleAccent` and implemented automated reading time metrics across all article-related views.
+
+## 2026-12-25 - [Consolidated Accessibility and Micro-UX Polish]
+**Learning:** Small accessibility improvements compound when applied as a coherent system: landmarks need explicit labels, branded navigation images need a single accessible name, hover reveals need keyboard equivalents, and dynamic reading feedback must expose `progressbar` semantics. Visual polish is strongest when repeated kinetic patterns (scale, rotation, themed shadows) remain consistent across related controls.
+**Action:** Applied a consolidated a11y/UX batch covering search keyboard escape behavior, share-link tooltips and motion, focus-within card parity, navigation and logo labeling, the 404 TitleAccent migration, and an article reading progress bar.

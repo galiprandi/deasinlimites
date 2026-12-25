@@ -171,3 +171,19 @@
 ### Micro-UX Refinements
 - **Pagination Depth**: Enhanced pagination hover states with deeper, theme-aware shadows (`rgba(var(--color-secondary-rgb), 0.2)`) and brand-aligned borders.
 - **Empty State Professionalism**: Standardized all empty search and category states with `6rem` vertical padding and dashed borders for an intentional, polished look.
+
+## Accessibility & Micro-UX Polish Batch (2026-12-25)
+
+### Keyboard Parity and Escape Paths
+- **Search Exit Path**: The search input now supports `Escape` as a keyboard exit action, clearing the current query and removing focus. The explicit clear button preserves its existing behavior of clearing and returning focus to the field.
+- **Focus-within Card Feedback**: Article and publication cards now expose the same elevation and reveal feedback to keyboard users through `:focus-within`, matching the existing hover vocabulary without duplicating focus styles already handled by `.cardLink:focus-visible`.
+
+### Accessible Landmarks and Controls
+- **Primary Navigation Landmark**: `AsideBar` navigation now exposes an explicit Spanish landmark label (`Navegación principal`) for assistive technologies.
+- **Mobile Brand Navigation**: The mobile logo is now a labeled home link, with the nested image marked decorative to avoid redundant announcements.
+- **Share Control Labels**: External share links now pair their accessible names with matching `title` attributes, improving discoverability for sighted pointer users without changing screen reader output.
+
+### Reading Feedback and Kinetic Consistency
+- **Reading Progress**: Article pages include a fixed 4px reading progress bar using `var(--color-secondary)`. It exposes standard progressbar semantics and updates through a passive, `requestAnimationFrame`-throttled scroll listener.
+- **Share Kinetics**: Share actions now use the same scale-plus-rotation hover motion and accent-themed shadow as social links, preserving a consistent tactile language.
+- **Programmatic 404 Title**: The not-found page consumes `TitleAccent`, keeping chromatic title emphasis centralized and consistent with the rest of the platform.
